@@ -1,0 +1,48 @@
+import random
+
+slotOp = ["!", "@", "#", "$", "%", "&", "*"]
+balance = 100
+mult = 0.2
+
+print("Gambling Simulator!!")
+
+def Slotmachine(coin):
+    slotline = [] 
+    for i in range(4):
+        selected = random.choice(slotOp)
+        slotline.append(selected)
+    print(" | ".join(slotline)) 
+    slotlinechecker(slotline, coin)
+
+def slotlinechecker(slotline, coin):
+    # Check how many are the same as the first
+    first = slotline[0]
+    count = slotline.count(first)
+    if count == len(slotline): # all symbols match
+        win = coin * 10
+        print(f"Jackpot! You win {win}")
+        return win
+    elif count >= 2: # at least 2 symbols match
+        win = coin * 2
+        print(f"You matched some symbols! You win {win}")
+        return win
+    else:
+        print("No match. You lose.")
+        return -coin
+
+while True:
+    chc = input("Type y to continue, n to stop: ").lower()
+    if chc == "n":
+        print("Thanks for playing!")
+        break
+    elif chc == "y":
+        bet = 10 # fixed bet for now
+        if balance < bet:
+            print("Not enough balance to bet!")
+            break
+        balance += slotlinechecker(
+        [random.choice(slotOp) for _ in range(4)], bet
+        )
+        print(f"Your balance: {balance}")
+    else:
+        print("Invalid input.")
